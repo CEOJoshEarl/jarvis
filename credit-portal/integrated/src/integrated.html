@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Integrated Portal Mockups</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Tokens copied from portal.thebusinessfunders.com so the new pieces look native */
+:root{--brand:#2563EB;--brand-dark:#1D4ED8;--brand-soft:#EAF1FE;--ink:#0B1220;--body:#2B3445;--muted:#5B6478;--line:#DDE2EA;--soft:#F5F7FA;--white:#fff;
+--good:#0F7A4A;--good-soft:#E3F5EC;--warn:#9A5B00;--warn-soft:#FDF1DC;--bad:#B4232A;--bad-soft:#FCE8E8;--violet:#6D3FD1;--violet-soft:#EFE9FC;--radius:14px;--font:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 14px/1.45 var(--font);color:var(--body);background:var(--soft);width:1440px;height:900px;overflow:hidden}
+.screen{display:none;width:1440px;height:900px}.screen.on{display:flex}
+.side{width:272px;background:#fff;border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:2px;flex-shrink:0}
+.side img{height:52px;width:auto;align-self:flex-start;margin:0 0 18px 6px}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;font-weight:600;color:var(--body);text-decoration:none}
+.nav a.on{background:var(--brand-soft);color:var(--brand-dark)}
+.nav a b{margin-left:auto;font-size:11px;background:var(--soft);color:var(--muted);padding:2px 8px;border-radius:20px}
+.nav a.on b{background:#fff;color:var(--brand-dark)}
+.nav a .new{margin-left:auto;font-size:10px;font-weight:700;background:var(--good-soft);color:var(--good);padding:2px 7px;border-radius:20px}
+.ic{width:18px;text-align:center;opacity:.85}
+.grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 14px 6px}
+.support{margin-top:auto;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--muted)}
+.support b{display:block;color:var(--ink);font-size:15px;margin:2px 0}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:70px;display:flex;align-items:center;gap:16px;padding:0 32px;border-bottom:1px solid var(--line);background:#fff}
+.top h1{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.top .sub{color:var(--muted)}
+.seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;margin-left:24px}
+.seg span{padding:7px 14px;border-radius:8px;font-weight:600;color:var(--muted);font-size:13px}
+.seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{background:var(--brand);color:#fff;font-weight:700;border-radius:10px;padding:10px 16px;font-size:13.5px;display:inline-flex;gap:8px;align-items:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.green{background:var(--good)}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;flex-shrink:0}
+.body{padding:24px 32px;display:flex;flex-direction:column;gap:18px;flex:1;min-height:0}
+.row{display:flex;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card h3{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h3 .lk{margin-left:auto;font-size:13px;color:var(--brand);font-weight:600}
+.kpi{flex:1}.kpi .l{color:var(--muted);font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}
+.kpi .v{font-size:32px;font-weight:800;color:var(--brand);letter-spacing:-.02em;margin-top:6px}
+.kpi .d{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.t-b{background:var(--brand-soft);color:var(--brand-dark)}.t-g{background:var(--good-soft);color:var(--good)}.t-w{background:var(--warn-soft);color:var(--warn)}.t-r{background:var(--bad-soft);color:var(--bad)}.t-v{background:var(--violet-soft);color:var(--violet)}.t-s{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #EEF1F5;font-size:13px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.who{display:flex;align-items:center;gap:10px}.who .av{width:30px;height:30px;font-size:11px}.who small{display:block;color:var(--muted);font-size:12px}.who>div:last-child{white-space:nowrap}
+.bar{height:6px;border-radius:6px;background:#E8ECF2;overflow:hidden;width:120px}.bar i{display:block;height:100%;background:var(--brand)}
+.tl{display:flex;align-items:flex-start}
+.tl .st{flex:1;text-align:center;position:relative;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.25}
+.tl .st:before{content:"";position:absolute;top:13px;left:-50%;right:50%;height:3px;background:var(--line)}
+.tl .st:first-child:before{display:none}
+.tl .done:before,.tl .cur:before{background:var(--brand)}
+.tl .dot{width:28px;height:28px;border-radius:50%;margin:0 auto 7px;display:grid;place-items:center;background:#fff;border:2px solid var(--line);position:relative;z-index:1;font-size:12px;font-weight:800}
+.tl .done .dot{background:var(--brand);border-color:var(--brand);color:#fff}
+.tl .cur .dot{border-color:var(--brand);color:var(--brand);box-shadow:0 0 0 5px var(--brand-soft)}
+.tl .cur{color:var(--ink)}
+.tl small{display:block;font-weight:500;font-size:10.5px}
+.feed>div{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #EEF1F5;font-size:13px}
+.feed>div:last-child{border:0}.feed i{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.feed>div>div{flex:1}.feed small{display:block;color:var(--muted);font-size:11.5px}
+.note{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.lock{background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+.callout{border-radius:var(--radius);padding:16px 18px;display:flex;gap:14px;align-items:center}
+.msg{max-width:80%;margin-bottom:12px}.msg .meta{font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.msg .bub{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:13px}
+.msg.me{margin-left:auto}.msg.me .meta{text-align:right}.msg.me .bub{background:var(--brand-soft);border-color:#CFDDFB}
+.check{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #EEF1F5;font-size:13px}.check:last-child{border:0}
+.cb{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;flex-shrink:0}
+.lane{flex:1;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.lane h4{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12.5px}
+.tile b{display:block;color:var(--ink)}.tile small{color:var(--muted);font-size:11.5px}
+.phone{width:380px;height:800px;border-radius:46px;background:#0B1220;padding:12px;box-shadow:0 30px 60px rgba(11,18,32,.25)}
+.phone .scr{width:100%;height:100%;border-radius:36px;background:var(--soft);overflow:hidden;display:flex;flex-direction:column}
+</style></head><body>
+
+<!-- ===== 1. PARTNER HOME: both services in one portal ===== -->
+<section class="screen" id="home">
+ <aside class="side">
+  <img src="logo.webp" alt="The Business Funders">
+  <nav class="nav">
+   <a class="on"><span class="ic">▦</span>Home <span class="new">NEW</span></a>
+   <div class="grp">Business funding</div>
+   <a><span class="ic">$</span>My Deals<b>14</b></a>
+   <a><span class="ic">◎</span>My Partners<b>6</b></a>
+   <div class="grp">Credit repair</div>
+   <a><span class="ic">▲</span>Credit Clients<b>148</b><span class="new" style="margin-left:6px">NEW</span></a>
+   <a><span class="ic">✉</span>Messages<b>3</b></a>
+   <a><span class="ic">▤</span>Documents<b>5</b></a>
+   <div class="grp">Grow</div>
+   <a><span class="ic">★</span>Leaderboard</a><a><span class="ic">⌂</span>My Website</a><a><span class="ic">▶</span>Training</a><a><span class="ic">❐</span>Resources</a><a><span class="ic">⚙</span>Account</a>
+  </nav>
+  <div class="support">Partner support<b>1-888-994-4548</b>partnership@thebusinessfunders.com</div>
+ </aside>
+ <div class="main">
+  <div class="top"><h1>Welcome back, Lisa</h1><span class="sub">Apex Credit Solutions</span>
+   <div class="right"><span class="btn ghost">+ Add a lead</span><span class="btn">+ Submit credit client</span><div class="av" style="background:var(--brand)">LM</div></div></div>
+  <div class="body">
+   <div class="row">
+    <div class="card kpi"><div class="l"><span class="tag t-v">Credit</span>Active credit clients</div><div class="v">148</div><div class="d">9 enrolled this month</div></div>
+    <div class="card kpi"><div class="l"><span class="tag t-v">Credit</span>Items removed (30 days)</div><div class="v">61</div><div class="d">across all 3 bureaus</div></div>
+    <div class="card kpi"><div class="l"><span class="tag t-b">Funding</span>Deals in progress</div><div class="v">14</div><div class="d">4 with offers waiting</div></div>
+    <div class="card kpi"><div class="l"><span class="tag t-b">Funding</span>Your 50% this month</div><div class="v" style="color:var(--good)">$8,750</div><div class="d">$3,000 pending at funding</div></div>
+   </div>
+   <div class="callout" style="background:linear-gradient(90deg,#E3F5EC,#EAF1FE);border:1px solid #CDE9DA">
+    <div class="av" style="background:var(--good);width:42px;height:42px;font-size:18px">↗</div>
+    <div style="flex:1"><b style="color:var(--ink);font-size:15px">5 credit clients are ready for funding</b><div style="color:var(--body);font-size:13px">They finished credit repair with scores over 680. Send them to funding in one click; their file, scores and documents come with them.</div></div>
+    <span class="btn green">Review &amp; send to funding →</span>
+   </div>
+   <div class="row" style="flex:1;min-height:0">
+    <div class="card" style="flex:1.55">
+     <h3>Credit clients <span class="tag t-s" style="font-weight:600">All stages ▾</span><span class="lk">Open all 148 →</span></h3>
+     <table>
+      <tr><th>Client</th><th>Stage</th><th>Progress</th><th>Removed</th><th>Score</th><th>Funding</th></tr>
+      <tr><td><div class="who"><div class="av" style="background:#6D3FD1">MO</div><div>Marcus Owens<small>Round 2 · day 18 of 35</small></div></div></td><td><span class="tag t-w">6 · Round 2</span></td><td><div class="bar"><i style="width:72%"></i></div></td><td>6 / 10</td><td>655 <span style="color:var(--good)">▲47</span></td><td><span class="tag t-s">Not yet</span></td></tr>
+      <tr><td><div class="who"><div class="av" style="background:#0F7A4A">SP</div><div>Sofia Patel<small>Results review</small></div></div></td><td><span class="tag t-g">7 · Results</span></td><td><div class="bar"><i style="width:90%"></i></div></td><td>8 / 9</td><td>701 <span style="color:var(--good)">▲84</span></td><td><span class="tag t-g">Ready ✓</span></td></tr>
+      <tr><td><div class="who"><div class="av" style="background:#2563EB">AT</div><div>Angela Torres<small>Graduated Nov 1</small></div></div></td><td><span class="tag t-g">8 · Graduated</span></td><td><div class="bar"><i style="width:100%"></i></div></td><td>12 / 12</td><td>728 <span style="color:var(--good)">▲109</span></td><td><span class="tag t-b">Deal · Underwriting</span></td></tr>
+      <tr><td><div class="who"><div class="av" style="background:#9A5B00">DW</div><div>Danielle Wright<small>Waiting on bureaus · due Dec 18</small></div></div></td><td><span class="tag t-w">5 · Awaiting</span></td><td><div class="bar"><i style="width:58%"></i></div></td><td>3 / 11</td><td>612 <span style="color:var(--good)">▲21</span></td><td><span class="tag t-s">Not yet</span></td></tr>
+      <tr><td><div class="who"><div class="av" style="background:#B4232A">RJ</div><div>Robert James<small>Missing ID + proof of address</small></div></div></td><td><span class="tag t-r">1 · Needs docs</span></td><td><div class="bar"><i style="width:8%"></i></div></td><td>—</td><td>—</td><td><span class="tag t-s">Not yet</span></td></tr>
+     </table>
+    </div>
+    <div class="card" style="flex:1">
+     <h3>Latest updates <span class="lk">See all</span></h3>
+     <div class="feed">
+      <div><i style="background:var(--good)"></i><div><b>Marcus Owens</b> · Equifax deleted 2 collections<small>Credit · 10 min ago</small></div></div>
+      <div><i style="background:var(--brand)"></i><div><b>Rivera Landscaping</b> moved to <b>Offers Received</b><small>Funding · 1 hr ago · 3 offers</small></div></div>
+      <div><i style="background:var(--warn)"></i><div><b>Robert James</b> still needs ID and proof of address<small>Credit · reminder sent to you</small></div></div>
+      <div><i style="background:var(--brand)"></i><div><b>Angela Torres</b> sent to funding from credit repair<small>Funding · now in Underwriting</small></div></div>
+      <div><i style="background:var(--good)"></i><div><b>Kline Auto LLC</b> funded · <b>$85,000</b> · your 50% = $2,125<small>Funding · yesterday</small></div></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 2. CREDIT CLIENT FILE (partner view) ===== -->
+<section class="screen" id="credit">
+ <aside class="side">
+  <img src="logo.webp" alt="The Business Funders">
+  <nav class="nav">
+   <a><span class="ic">▦</span>Home</a>
+   <div class="grp">Business funding</div><a><span class="ic">$</span>My Deals<b>14</b></a><a><span class="ic">◎</span>My Partners<b>6</b></a>
+   <div class="grp">Credit repair</div>
+   <a class="on"><span class="ic">▲</span>Credit Clients<b>148</b></a><a><span class="ic">✉</span>Messages<b>3</b></a><a><span class="ic">▤</span>Documents<b>5</b></a>
+   <div class="grp">Grow</div><a><span class="ic">★</span>Leaderboard</a><a><span class="ic">⌂</span>My Website</a><a><span class="ic">▶</span>Training</a><a><span class="ic">❐</span>Resources</a><a><span class="ic">⚙</span>Account</a>
+  </nav>
+  <div class="support">Partner support<b>1-888-994-4548</b>partnership@thebusinessfunders.com</div>
+ </aside>
+ <div class="main">
+  <div class="top"><div class="who"><div class="av" style="background:#0F7A4A;width:40px;height:40px">SP</div><div><h1>Sofia Patel</h1><span class="sub" style="font-size:12.5px">Credit Clients › Sofia Patel · enrolled Mar 20, 2026</span></div></div>
+   <div class="right"><span class="btn ghost">✉ Message our team</span><span class="btn ghost">⤴ Share update with client</span><span class="btn green">Send to funding →</span></div></div>
+  <div class="body" style="gap:14px">
+   <div class="card">
+    <h3>Credit repair journey <span class="tag t-g">Stage 7 of 8 · Results review</span><span class="lk" style="color:var(--good)">Funding-ready: 701 on all 3 bureaus</span></h3>
+    <div class="tl">
+     <div class="st done"><div class="dot">✓</div>Onboarding<small>Mar 20</small></div><div class="st done"><div class="dot">✓</div>Reports pulled<small>Mar 22</small></div><div class="st done"><div class="dot">✓</div>Audit &amp; strategy<small>Mar 25</small></div><div class="st done"><div class="dot">✓</div>Round 1 sent<small>Mar 28</small></div><div class="st done"><div class="dot">✓</div>Bureau responses<small>May 2</small></div><div class="st done"><div class="dot">✓</div>Round 2+<small>3 rounds</small></div><div class="st cur"><div class="dot">7</div>Results review<small>This week</small></div><div class="st"><div class="dot">8</div>Graduated<small>—</small></div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="card kpi"><div class="l">Equifax</div><div class="v" style="color:var(--ink)">704 <span style="font-size:14px;color:var(--good)">▲88</span></div></div>
+    <div class="card kpi"><div class="l">Experian</div><div class="v" style="color:var(--ink)">699 <span style="font-size:14px;color:var(--good)">▲79</span></div></div>
+    <div class="card kpi"><div class="l">TransUnion</div><div class="v" style="color:var(--ink)">701 <span style="font-size:14px;color:var(--good)">▲84</span></div></div>
+    <div class="card kpi"><div class="l">Negative items</div><div class="v" style="color:var(--ink)">8 <span style="font-size:14px;color:var(--muted)">of 9 removed</span></div></div>
+   </div>
+   <div class="row" style="flex:1;min-height:0">
+    <div class="card" style="flex:1.7;padding:12px 16px">
+     <h3>Disputed items</h3>
+     <table>
+      <tr><th>Account</th><th>Type</th><th>Equifax</th><th>Experian</th><th>TransUnion</th><th>Round</th></tr>
+      <tr><td><b>Midland Credit</b><br><small style="color:var(--muted)">#****4471 · $1,240</small></td><td>Collection</td><td><span class="tag t-g">Deleted</span></td><td><span class="tag t-g">Deleted</span></td><td><span class="tag t-g">Deleted</span></td><td>R1</td></tr>
+      <tr><td><b>Capital One</b><br><small style="color:var(--muted)">#****9902 · 2 late pmts</small></td><td>Late payment</td><td><span class="tag t-g">Deleted</span></td><td><span class="tag t-g">Deleted</span></td><td><span class="tag t-b">Updated</span></td><td>R2</td></tr>
+      <tr><td><b>Portfolio Recovery</b><br><small style="color:var(--muted)">#****3318 · $690</small></td><td>Collection</td><td><span class="tag t-g">Deleted</span></td><td><span class="tag t-r">Verified</span></td><td><span class="tag t-g">Deleted</span></td><td>R3</td></tr>
+      <tr><td><b>Hard inquiry · AutoMax</b><br><small style="color:var(--muted)">Mar 2025</small></td><td>Inquiry</td><td><span class="tag t-s">N/A</span></td><td><span class="tag t-g">Deleted</span></td><td><span class="tag t-s">N/A</span></td><td>R1</td></tr>
+     </table>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+     <div class="card"><h3>Documents <span class="lk">4 of 4</span></h3>
+      <div class="check"><span class="cb" style="background:var(--good)">✓</span>Photo ID<span class="tag t-g" style="margin-left:auto">Verified</span></div>
+      <div class="check"><span class="cb" style="background:var(--good)">✓</span>Proof of address<span class="tag t-g" style="margin-left:auto">Verified</span></div>
+      <div class="check"><span class="cb" style="background:var(--good)">✓</span>Signed agreement<span class="tag t-g" style="margin-left:auto">Verified</span></div>
+     </div>
+     <div class="lock">🔒 <b style="color:var(--ink)">Credit repair is partner-only.</b> Our team never contacts Sofia. Questions and updates go through you.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 3. TEAM WORKSPACE: one queue for both services ===== -->
+<section class="screen" id="team">
+ <aside class="side" style="background:#0B1220;border:0">
+  <img src="logo-dark.webp" alt="The Business Funders">
+  <nav class="nav">
+   <a class="on" style="background:rgba(37,99,235,.25);color:#fff"><span class="ic">▦</span>Team queue<b style="background:#2563EB;color:#fff">23</b></a>
+   <div class="grp" style="color:#7C8AA6">Services</div>
+   <a style="color:#C9D3E6"><span class="ic">▲</span>Credit repair<b>612</b></a><a style="color:#C9D3E6"><span class="ic">$</span>Funding deals<b>87</b></a>
+   <div class="grp" style="color:#7C8AA6">Workspace</div>
+   <a style="color:#C9D3E6"><span class="ic">◧</span>Partners<b>100+</b></a><a style="color:#C9D3E6"><span class="ic">✉</span>Inbox<b>11</b></a><a style="color:#C9D3E6"><span class="ic">▤</span>Docs to verify<b>18</b></a><a style="color:#C9D3E6"><span class="ic">⌂</span>Lenders</a><a style="color:#C9D3E6"><span class="ic">%</span>Payouts</a><a style="color:#C9D3E6"><span class="ic">⌁</span>Audit log</a>
+  </nav>
+  <div class="support" style="background:#141C2E;border-color:#22304A;color:#9AA7C0">Signed in as<b style="color:#fff">Team · Maria L.</b>Sees every partner &amp; client</div>
+ </aside>
+ <div class="main">
+  <div class="top"><h1>Team queue</h1><div class="seg"><span class="on">Both</span><span>Credit repair</span><span>Funding</span></div>
+   <div class="right"><span class="btn ghost">All partners ▾</span><span class="btn ghost">Assigned to me</span><div class="av" style="background:var(--good)">ML</div></div></div>
+  <div class="body">
+   <div class="row">
+    <div class="card kpi"><div class="l">Rounds to mail today</div><div class="v">42</div><div class="d">credit · 9 partners</div></div>
+    <div class="card kpi"><div class="l">Overdue bureau replies</div><div class="v" style="color:var(--bad)">17</div><div class="d">past 35 days · follow-up letters</div></div>
+    <div class="card kpi"><div class="l">Deals in underwriting</div><div class="v">19</div><div class="d">funding · 4 need conditions</div></div>
+    <div class="card kpi"><div class="l">Funded this month</div><div class="v" style="color:var(--good)">$1.84M</div><div class="d">14 deals · $46K to partners</div></div>
+   </div>
+   <div class="card" style="flex:1;display:flex;flex-direction:column">
+    <h3>Funding pipeline <span class="tag t-s" style="font-weight:600">uses your existing 11 stages</span><span class="lk">Board · List</span></h3>
+    <div class="row" style="gap:10px;flex:1">
+     <div class="lane"><h4>New <span>12</span></h4><div class="tile"><b>Bright Smiles Dental</b><small>Summit Tax · $250K SBA</small></div><div class="tile"><b>Angela Torres</b><small>Apex · from credit repair</small> <span class="tag t-g" style="font-size:10px">728</span></div></div>
+     <div class="lane"><h4>Packaging <span>9</span></h4><div class="tile"><b>Kim's Bakery</b><small>Apex · bank stmts in</small></div><div class="tile"><b>Hughes Freight</b><small>Keystone · P&amp;L missing</small></div></div>
+     <div class="lane"><h4>Underwriting <span>19</span></h4><div class="tile"><b>Ortega Roofing</b><small>BlueSky · 3 lenders</small></div><div class="tile"><b>Lumen Studio</b><small>Summit · conditions</small></div></div>
+     <div class="lane"><h4>Offers <span>11</span></h4><div class="tile"><b>Rivera Landscaping</b><small>Summit · 3 offers · best $150K</small></div></div>
+     <div class="lane"><h4>Contracts <span>6</span></h4><div class="tile"><b>Pine &amp; Co</b><small>Apex · contracts out</small></div></div>
+     <div class="lane" style="background:var(--good-soft);border-color:#CDE9DA"><h4 style="color:var(--good)">Funded <span>14</span></h4><div class="tile"><b>Kline Auto LLC</b><small>$85,000 · paid 50/50</small></div></div>
+    </div>
+   </div>
+   <div class="card">
+    <h3>Credit repair · due today <span class="lk">Open credit board →</span></h3>
+    <table>
+     <tr><th>Client</th><th>Partner</th><th>Task</th><th>Stage</th><th>Owner</th></tr>
+     <tr><td><b>T. Brooks</b></td><td>BlueSky Credit</td><td>Experian no reply · send 35-day follow-up</td><td><span class="tag t-r">Overdue</span></td><td>Maria L.</td></tr>
+     <tr><td><b>K. Nguyen</b></td><td>Apex Credit</td><td>Verify ID + utility bill</td><td><span class="tag t-w">1 · Docs</span></td><td>Devon K.</td></tr>
+    </table>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 4. CLIENT PORTAL + HOW IT CONNECTS ===== -->
+<section class="screen" id="client" style="background:#fff">
+ <div style="width:500px;background:linear-gradient(160deg,var(--brand-soft),var(--soft));display:flex;align-items:center;justify-content:center;flex-shrink:0">
+  <div class="phone"><div class="scr">
+   <div style="background:#fff;padding:44px 20px 14px;border-bottom:1px solid var(--line)">
+    <img src="logo.webp" alt="" style="height:38px">
+    <div style="font-size:21px;font-weight:800;color:var(--ink);margin-top:10px">Hi Sofia</div>
+    <div class="seg" style="margin:10px 0 0;display:flex"><span class="on" style="flex:1;text-align:center">Credit</span><span style="flex:1;text-align:center">Funding</span></div>
+   </div>
+   <div style="padding:14px;display:flex;flex-direction:column;gap:12px">
+    <div class="card" style="padding:14px"><div style="font-size:11.5px;color:var(--muted);font-weight:700">YOUR PROGRESS · 7 OF 8</div><div style="font-size:16px;font-weight:800;color:var(--ink);margin:3px 0 8px">Final results review</div><div class="bar" style="width:100%;height:8px"><i style="width:90%"></i></div></div>
+    <div class="row" style="gap:10px"><div class="card" style="flex:1;padding:12px;text-align:center"><div style="font-size:24px;font-weight:800;color:var(--good)">8</div><div style="font-size:11px;color:var(--muted)">items removed</div></div><div class="card" style="flex:1;padding:12px;text-align:center"><div style="font-size:24px;font-weight:800;color:var(--brand)">701</div><div style="font-size:11px;color:var(--good);font-weight:700">▲ 84 pts</div></div></div>
+    <div class="card" style="padding:14px;background:var(--good-soft);border-color:#CDE9DA"><b style="color:var(--ink)">You may qualify for business funding</b><div style="font-size:12.5px;margin-top:4px">Your new scores open up SBA and line-of-credit options.</div><div class="btn green" style="margin-top:10px;width:100%;justify-content:center">See my funding options</div></div>
+    <div class="card" style="padding:12px"><b style="color:var(--ink);font-size:13px">Questions?</b><div style="font-size:12.5px;color:var(--muted)">Message Apex Credit Solutions</div></div>
+   </div>
+  </div></div>
+ </div>
+ <div style="flex:1;padding:48px 52px;display:flex;flex-direction:column;gap:16px;justify-content:center">
+  <div style="font-size:12px;letter-spacing:.14em;color:var(--brand);font-weight:800">HOW IT PLUGS INTO YOUR PORTAL</div>
+  <div style="font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-.02em">Same logins. Same database. One more service.</div>
+  <div class="card"><h3><span class="tag t-g">Keep</span> What you already have</h3><div style="font-size:13.5px">Partner and client logins, partners, deals and their 11 stages, offers, applications, payouts, leaderboard, websites, training. Nothing is rebuilt or migrated.</div></div>
+  <div class="card"><h3><span class="tag t-b">Add</span> Credit repair, inside the same Supabase project</h3><div style="font-size:13.5px">New tables for credit files, disputed items, rounds, documents and message threads, each tied to the partner who owns the client. Partners see only their own clients, enforced by the database.</div></div>
+  <div class="card"><h3><span class="tag t-v">Connect</span> The bridge between the two</h3><div style="font-size:13.5px">When a credit client graduates, "Send to funding" creates a deal in <b>Prospecting</b> for the same partner, with scores and documents attached. The partner earns on both.</div></div>
+  <div class="row" style="gap:12px">
+   <div class="lock" style="flex:1"><b style="color:var(--ink)">Credit repair:</b> we talk to the partner only.</div>
+   <div class="lock" style="flex:1"><b style="color:var(--ink)">Funding:</b> we can message the client as the partner, if allowed.</div>
+  </div>
+ </div>
+</section>
+
+<script>document.getElementById(location.hash.slice(1)||'home').classList.add('on');</script>
+</body></html>
