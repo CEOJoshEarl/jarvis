@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Business Funders Fulfillment — redesign concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1B4D;--navy-deep:#061236;--blue:#1F6BFF;--green:#2FB457;--green-deep:#1E8C40;--paper:#fff;--mist:#EEF3FB;--ink:#0A1B4D;--body:#3B4868;--manila:#F2E3BC}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--body);background:var(--paper);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+a{color:inherit;text-decoration:none}
+.btn{display:inline-block;font-family:Archivo,sans-serif;font-stretch:105%;font-weight:700;font-size:17px;padding:17px 28px;border-radius:999px}
+.btn.go{background:var(--green);color:#04210F}
+.btn.line{border:2px solid rgba(255,255,255,.45);color:#fff}
+/* nav */
+.nav{background:#fff;border-bottom:1px solid #E3E9F5}
+.nav .wrap{display:flex;align-items:center;gap:36px;height:84px}
+.nav img{height:52px}
+.nav .links{display:flex;gap:30px;margin-left:auto;font-weight:600;color:var(--ink);font-size:16px}
+.nav .btn{padding:12px 22px;font-size:15px}
+.nav .login{font-weight:600;color:var(--ink);font-size:16px}
+/* hero */
+.hero{background:var(--navy);color:#C9D5F2;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:stretch;min-height:690px}
+.hero .copy{padding:84px 0 76px;align-self:center}
+.hero h1{color:#fff;font-size:92px;font-weight:900;font-stretch:118%;letter-spacing:-.035em;line-height:.93}
+.hero h1 span{display:block}
+.hero h1 .two{color:var(--green)}
+.hero p{font-size:21px;max-width:25em;margin:30px 0 36px;color:#C9D5F2}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .proof{margin-top:38px;font-size:16px;color:#9FB0DA;font-weight:500}
+.hero .proof b{color:#fff;font-weight:700}
+.hero .stage{position:relative}
+.hero .photo{position:absolute;inset:0 -180px 0 40px;background:url(josh-meeting.jpg) 50% 18%/cover;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,27,77,0) 45%,rgba(6,18,54,.78) 100%)}
+/* envelopes */
+.mail{position:absolute;left:-30px;bottom:56px;width:440px;height:250px}
+.env{position:absolute;inset:0;background:#fff;border-radius:6px;box-shadow:0 24px 50px rgba(3,10,34,.45);color:#1b2748;font-size:13px;line-height:1.35}
+.env.b2{transform:rotate(5deg) translate(26px,-22px);background:#F4F6FB}
+.env.b1{transform:rotate(1deg) translate(12px,-10px);background:#FAFBFE}
+.env.top{transform:rotate(-5deg)}
+.env .ret{position:absolute;left:22px;top:20px;font-weight:600}
+.env .ret b{display:block;font-family:Archivo,sans-serif;font-stretch:108%;font-weight:800;font-size:15px;color:var(--navy)}
+.env .to{position:absolute;left:120px;top:128px;font-size:15px;font-weight:600;color:#111a36}
+.env .stamp{position:absolute;right:20px;top:18px;width:64px;height:76px;background:var(--green);border-radius:3px;outline:3px dotted #fff;outline-offset:-1px;display:grid;place-items:center;color:#fff;font-family:Archivo,sans-serif;font-weight:800;font-size:11px;text-align:center;line-height:1.1}
+.env .mark{position:absolute;right:100px;top:14px;width:112px;height:112px;border:3px solid var(--blue);border-radius:50%;color:var(--blue);display:grid;place-items:center;text-align:center;font-family:Archivo,sans-serif;font-weight:800;font-size:12px;line-height:1.15;transform:rotate(-14deg);opacity:.78}
+.env .mark i{font-style:normal;display:block;font-size:19px}
+.callout{z-index:3;position:absolute;left:-52px;bottom:316px;background:var(--green);color:#04210F;font-family:Archivo,sans-serif;font-stretch:105%;font-weight:800;font-size:17px;padding:11px 18px;border-radius:10px 10px 10px 0;transform:rotate(-5deg)}
+/* band */
+.band{background:var(--green);color:#04210F}
+.band .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding-top:26px;padding-bottom:26px}
+.band .wrap>div{font-size:17px;font-weight:600;padding-left:26px;border-left:2px solid rgba(4,33,15,.25)}
+.band .wrap>div:first-child{border:0;padding-left:0}
+.band b{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:900;font-size:40px;display:block;line-height:1;letter-spacing:-.02em}
+/* services */
+.svc{padding:110px 0 0}
+.svc h2{font-size:64px;max-width:11em}
+.svc .lede{font-size:20px;max-width:34em;margin-top:20px}
+.split{display:grid;grid-template-columns:1fr 1fr;margin-top:56px}
+.pane{padding:64px 60px 60px;padding-left:max(60px,calc((100vw - 1240px)/2 + 40px));color:#fff;position:relative;min-height:560px;display:flex;flex-direction:column}
+.pane.cr{background:var(--blue)}
+.pane.fn{background:var(--navy-deep);overflow:hidden;padding-left:60px;padding-right:max(60px,calc((100vw - 1240px)/2 + 40px))}
+.pane.fn::before{content:"";position:absolute;inset:0;background:url(stock-meeting.jpg) 50% 55%/cover;opacity:.28}
+.pane>*{position:relative}
+.pane .who{font-weight:600;font-size:16px;opacity:.85}
+.pane h3{color:#fff;font-size:46px;margin:10px 0 22px;max-width:9em}
+.pane ul{list-style:none;padding:0;font-size:19px;font-weight:500}
+.pane li{padding:13px 0;border-top:1px solid rgba(255,255,255,.28)}
+.pane .big{margin-top:auto;padding-top:34px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.pane .num{font-family:Archivo,sans-serif;font-stretch:120%;font-weight:900;font-size:104px;line-height:.82;letter-spacing:-.04em}
+.pane .num small{display:block;font-family:"Instrument Sans";font-stretch:100%;font-size:17px;font-weight:600;letter-spacing:0;margin-top:14px;opacity:.9}
+.pane .btn{background:#fff;color:var(--navy);white-space:nowrap}
+.pane.fn .num{color:var(--green)}
+/* round */
+.round{background:var(--mist);padding:110px 0}
+.round h2{font-size:58px;max-width:13em}
+.track{display:grid;grid-template-columns:repeat(5,1fr);margin-top:64px;position:relative}
+.track::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;background:repeating-linear-gradient(90deg,var(--navy) 0 14px,transparent 14px 24px)}
+.stop{padding-right:26px;position:relative}
+.stop .n{width:58px;height:58px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:24px;position:relative}
+.stop:last-child .n{background:var(--green);color:#04210F}
+.stop h3{font-size:23px;margin:22px 0 8px;line-height:1.1}
+.stop p{font-size:16.5px}
+.stop .you{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;padding:4px 10px;border-radius:6px;background:#fff;color:var(--navy)}
+.stop .you.us{background:var(--navy);color:#fff}
+/* portal */
+.portal{background:var(--navy);color:#C9D5F2;padding:110px 0 0;overflow:hidden}
+.portal .top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.portal h2{color:#fff;font-size:64px}
+.portal p{font-size:20px}
+.portal .shot{margin-top:60px;border-radius:18px 18px 0 0;overflow:hidden;border:8px solid #16307A;border-bottom:0;box-shadow:0 -10px 80px rgba(31,107,255,.35);height:520px}
+.portal .shot img{width:100%;display:block}
+.portal .tags{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.portal .tags span{border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font-size:15.5px;font-weight:600;color:#fff}
+
+.price{padding:110px 0}
+.price h2{font-size:64px;max-width:12em}
+.price .lede{font-size:20px;max-width:34em;margin-top:20px}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border-top:3px solid var(--navy);align-items:start}
+.tier{padding:34px 30px 38px;border-right:1px solid #D5DDEE;min-height:430px;display:flex;flex-direction:column}
+.tier:last-child{border-right:0}
+.tier h3{font-size:30px}
+.tier .for{font-size:16.5px;margin-top:10px;min-height:4.6em}
+.tier .amt{font-family:Archivo,sans-serif;font-stretch:120%;font-weight:900;font-size:84px;color:var(--navy);letter-spacing:-.04em;line-height:.9;margin-top:18px}
+.tier .amt small{display:block;font-family:"Instrument Sans";font-stretch:100%;font-size:16px;font-weight:600;letter-spacing:0;color:var(--body);margin-top:12px}
+.tier .vol{margin-top:auto;padding-top:26px;font-weight:700;color:var(--ink);font-size:17px}
+.tier .btn{margin-top:16px;border:2px solid var(--navy);color:var(--navy);text-align:center;padding:14px 20px}
+.tier.pick{background:var(--navy);margin-top:-34px;border-radius:16px;border:0;min-height:498px;box-shadow:0 30px 60px rgba(10,27,77,.28)}
+.tier.pick h3,.tier.pick .amt,.tier.pick .vol{color:#fff}.tier.pick .for,.tier.pick .amt small{color:#C9D5F2}
+.tier.pick .btn{background:var(--green);border-color:var(--green);color:#04210F}
+.tier.pick .flag{align-self:flex-start;background:var(--green);color:#04210F;font-weight:700;font-size:14px;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.tier .amt.talk{font-size:58px;line-height:1}
+.incl{margin-top:44px;display:flex;gap:34px;flex-wrap:wrap;font-weight:600;color:var(--ink);font-size:17px}
+.incl span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:10px}
+/* founder */
+.founder{padding:110px 0}
+.founder .wrap{display:grid;grid-template-columns:420px 1fr;gap:70px;align-items:center}
+.founder .pic{height:520px;border-radius:20px;background:url(josh-meeting.jpg) 50% 12%/cover;position:relative}
+.founder .pic span{position:absolute;left:18px;bottom:18px;background:#fff;color:var(--navy);font-weight:700;font-size:15px;padding:9px 14px;border-radius:8px}
+.founder h2{font-size:56px;max-width:11em}
+.founder p{font-size:20px;max-width:32em;margin-top:22px}
+.founder .facts{display:grid;grid-template-columns:repeat(3,auto);gap:44px;margin-top:38px;justify-content:start}
+.founder .facts b{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:900;font-size:46px;color:var(--blue);display:block;line-height:1}
+.founder .facts span{font-size:15.5px;font-weight:600;color:var(--ink)}
+/* final */
+.final{background:var(--green);padding:96px 0;color:#04210F}
+.final .wrap{display:flex;align-items:center;justify-content:space-between;gap:50px}
+.final h2{font-size:76px;font-weight:900;font-stretch:118%;color:#04210F;letter-spacing:-.035em;line-height:.95}
+.final h2 span{display:block;color:#fff}
+.final .btn{background:var(--navy);color:#fff;font-size:20px;padding:22px 36px;white-space:nowrap}
+.final p{margin-top:16px;font-weight:600}
+@media(max-width:800px){
+ .wrap{padding:0 20px}.nav .links,.nav .login{display:none}.nav .wrap{height:68px}.nav img{height:42px}.nav .btn{margin-left:auto}
+ .hero .wrap{grid-template-columns:1fr;min-height:0;gap:0}.hero .copy{padding:44px 0 30px}.hero h1{font-size:54px}.hero p{font-size:18px;margin:20px 0 26px}
+ .hero .stage{height:400px;margin:0 -20px}.hero .photo{inset:0;clip-path:none}.mail{left:22px;bottom:26px;width:300px;height:172px}.env{font-size:10px}.env .ret b{font-size:12px}.env .to{left:96px;top:84px;font-size:11px}.env .stamp{width:44px;height:52px;font-size:8px}.env .mark{width:80px;height:80px;font-size:8px;right:40px}.env .mark i{font-size:12px}.callout{left:22px;bottom:214px;font-size:14px}
+ .band .wrap{grid-template-columns:1fr;gap:14px}.band .wrap>div{border:0;padding:0}
+}
+</style></head><body>
+
+<header class="nav"><div class="wrap">
+  <img src="logo-light.webp" alt="The Business Funders">
+  <nav class="links"><a>Credit repair</a><a>Business funding</a><a>Pricing</a><a>The portal</a></nav>
+  <a class="login">Log in</a>
+  <a class="btn go">Book a partner call</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <h1><span>You close</span><span>the deal.</span><span class="two">We do</span><span class="two">the work.</span></h1>
+    <p>We're the back-office team behind credit repair companies and businesses that offer funding. Disputes, mail, lender submissions and follow-up, all done under your brand.</p>
+    <div class="cta"><a class="btn go">Book a partner call</a><a class="btn line">See how it works</a></div>
+    <div class="proof"><b>47</b> specialists on the floor, working for <b>100+</b> partner companies.</div>
+  </div>
+  <div class="stage">
+    <div class="photo"></div>
+    <div class="callout">Your name on the envelope</div>
+    <div class="mail">
+      <div class="env b2"></div><div class="env b1"></div>
+      <div class="env top">
+        <div class="ret"><b>Summit Credit Solutions</b>Your return address</div>
+        <div class="to">Equifax Information Services<br>Dispute Department<br>Atlanta, GA</div>
+        <div class="mark"><div><i>MAILED</i>FIRST CLASS<br>ROUND 2</div></div>
+        <div class="stamp">FIRST<br>CLASS<br>MAIL</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div><b>48 hours</b>from signed to live</div>
+  <div><b>35 days</b>per dispute round, start to finish</div>
+  <div><b>50/50</b>split on every funding fee</div>
+</div></section>
+
+<section class="svc"><div class="wrap">
+  <h2>What do you want off your plate?</h2>
+  <p class="lede">Two services that run the same way. You own the client, we own the work, and you watch every step in your partner portal.</p>
+</div>
+<div class="split">
+  <div class="pane cr">
+    <span class="who">For credit repair companies</span>
+    <h3>Credit repair fulfillment</h3>
+    <ul><li>Dispute letters, Metro 2 challenges, CFPB and BBB filings</li><li>Printed and mailed first class, postage included</li><li>Updates in your software after every round</li></ul>
+    <div class="big"><div class="num">$35<small>and up, per client, per round</small></div><a class="btn">See credit repair</a></div>
+  </div>
+  <div class="pane fn">
+    <span class="who">For any business whose clients need capital</span>
+    <h3>Business funding fulfillment</h3>
+    <ul><li>Applications, documents, lender matching, submissions</li><li>SBA, lines of credit, term loans, equipment, business cards</li><li>Nothing to pay up front</li></ul>
+    <div class="big"><div class="num">50/50<small>you keep half of every funding fee</small></div><a class="btn">See business funding</a></div>
+  </div>
+</div></section>
+
+<section class="round"><div class="wrap">
+  <h2>How one 35-day round moves through our floor</h2>
+  <div class="track">
+    <div class="stop"><div class="n">1</div><h3>You send the client</h3><p>Add them in your software or the portal and tell us the strategy.</p><span class="you">You</span></div>
+    <div class="stop"><div class="n">2</div><h3>We prepare the letters</h3><p>Factual and consumer-law based, written for that client's file.</p><span class="you us">Us</span></div>
+    <div class="stop"><div class="n">3</div><h3>We print and mail</h3><p>First class, under your company name. Copies kept on file.</p><span class="you us">Us</span></div>
+    <div class="stop"><div class="n">4</div><h3>We track the replies</h3><p>Every bureau response is logged against the item it answers.</p><span class="you us">Us</span></div>
+    <div class="stop"><div class="n">5</div><h3>You share the win</h3><p>Results post to your portal. You tell the client, and the next round is queued.</p><span class="you">You</span></div>
+  </div>
+</div></section>
+
+<section class="portal"><div class="wrap">
+  <div class="top">
+    <h2>See every client, every round, every deal.</h2>
+    <div><p>Most fulfillment shops go quiet once you pay. Your portal shows where each client stands, what we mailed, what came back and what happens next.</p>
+    <div class="tags"><span>Live stage tracking</span><span>Document checklists</span><span>Messages on the client file</span><span>Only your clients</span></div></div>
+  </div>
+  <div class="shot"><img src="portal-credit.jpg" alt=""></div>
+</div></section>
+
+<section class="price" id="price"><div class="wrap">
+  <h2>One price per client. Everything in the round included.</h2>
+  <p class="lede">Pick the tier that matches your monthly volume. Move up whenever you grow.</p>
+  <div class="tiers">
+    <div class="tier"><h3>Starter</h3><p class="for">For companies handing off fulfillment for the first time.</p><div class="amt">$40<small>per client, per round</small></div><div class="vol">10 to 19 clients</div><a class="btn">Start with Starter</a></div>
+    <div class="tier"><h3>Growth</h3><p class="for">For growing companies ready to stop processing in-house.</p><div class="amt">$37<small>per client, per round</small></div><div class="vol">20 to 49 clients</div><a class="btn">Start with Growth</a></div>
+    <div class="tier pick"><span class="flag">Most chosen</span><h3>Scale</h3><p class="for">For higher-volume companies running a real sales operation.</p><div class="amt">$35<small>per client, per round</small></div><div class="vol">50 to 99 clients</div><a class="btn">Start with Scale</a></div>
+    <div class="tier"><h3>Enterprise</h3><p class="for">For established companies with 100 or more clients.</p><div class="amt talk">Let's talk<small>custom rate, setup fee waived</small></div><div class="vol">100+ clients</div><a class="btn">Call us</a></div>
+  </div>
+  <div class="incl"><span>6 to 9 first-class letters per round</span><span>Postage and mail included</span><span>Dedicated partner rep</span><span>Partner portal</span></div>
+</div></section>
+
+<section class="founder"><div class="wrap">
+  <div class="pic"><span>Josh Earl, CEO</span></div>
+  <div>
+    <h2>A real team in Atlanta, not a login and a help desk.</h2>
+    <p>The team, process and lender relationships that fund our own clients now run behind your brand, with a dedicated partner rep for your company.</p>
+    <div class="facts"><div><b>47</b><span>fulfillment specialists</span></div><div><b>100+</b><span>partner companies</span></div><div><b>B2B</b><span>only, never direct to consumers</span></div></div>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <div><h2>Hand off the work.<span>Keep the client.</span></h2><p>Thirty minutes with our partner team. We map your volume and show you exactly what you'd pay.</p></div>
+  <a class="btn">Book a partner call</a>
+</div></section>
+</body></html>
