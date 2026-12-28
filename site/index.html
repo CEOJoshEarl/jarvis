@@ -410,7 +410,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 40px;color:var(--mute
           <h3>Credit Repair Fulfillment</h3>
           <p>Hand us your dispute work. We prepare, mail and track every round inside your software, every 35 days, without you touching an envelope.</p>
           <ul><li>Dispute letters, Metro 2 challenges, CFPB and BBB filings</li><li>Postage and first-class mail included</li><li>In-system client updates every cycle</li></ul>
-          <span class="price">From <span class="hl">$30</span> per client, per cycle</span>
+          <span class="price">From <span class="hl">$35</span> per client, per cycle</span>
           <span class="go"><span>See credit repair fulfillment</span><span aria-hidden="true">→</span></span>
         </a>
         <a class="door fund" href="#business-funding">
@@ -601,7 +601,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 40px;color:var(--mute
           <p class="micro">Estimates for planning only. Your rate depends on how many credits you buy. One credit covers one client's 35-day round.</p>
         </div>
         <div class="calc-out" aria-live="polite">
-          <div class="res"><span>Your tier</span><b id="r-tier">Pro · $35</b></div>
+          <div class="res"><span>Your tier</span><b id="r-tier">Scale · $35</b></div>
           <div class="res"><span>Fulfillment per round</span><b id="r-cost">$2,100</b></div>
           <div class="res"><span>Your revenue per month</span><b id="r-rev">$5,940</b></div>
           <div class="res hero-num"><span>Kept after fulfillment</span><b id="r-keep">$3,840</b></div>
@@ -621,9 +621,9 @@ footer{border-top:1px solid var(--line);padding-block:48px 40px;color:var(--mute
       </div>
       <div class="tiers">
         <div class="tier"><span class="nm">Starter</span><div class="pr">$40<small>/ credit</small></div><span class="vol">10–19 credits · $200 setup</span><p>For smaller companies handing off fulfillment for the first time.</p><a class="btn btn-ghost" href="#book" data-book data-pick="credit">Start with Starter</a></div>
-        <div class="tier"><span class="nm">Standard</span><div class="pr">$37<small>/ credit</small></div><span class="vol">20–49 credits · $200 setup</span><p>For growing companies ready to stop processing in-house.</p><a class="btn btn-ghost" href="#book" data-book data-pick="credit">Start with Standard</a></div>
-        <div class="tier pick"><span class="badge">MOST CHOSEN</span><span class="nm">Pro</span><div class="pr">$35<small>/ credit</small></div><span class="vol">50–99 credits · $200 setup</span><p>For higher-volume companies running a real sales operation.</p><a class="btn btn-primary" href="#book" data-book data-pick="credit">Start on Pro →</a></div>
-        <div class="tier"><span class="nm">Elite</span><div class="pr">$30<small>/ credit</small></div><span class="vol">100+ credits · setup waived</span><p>For established companies scaling at volume.</p><a class="btn btn-ghost" href="#book" data-book data-pick="credit">Start with Elite</a></div>
+        <div class="tier"><span class="nm">Growth</span><div class="pr">$37<small>/ credit</small></div><span class="vol">20–49 credits · $200 setup</span><p>For growing companies ready to stop processing in-house.</p><a class="btn btn-ghost" href="#book" data-book data-pick="credit">Start with Growth</a></div>
+        <div class="tier pick"><span class="badge">MOST CHOSEN</span><span class="nm">Scale</span><div class="pr">$35<small>/ credit</small></div><span class="vol">50–99 credits · $200 setup</span><p>For higher-volume companies running a real sales operation.</p><a class="btn btn-primary" href="#book" data-book data-pick="credit">Start on Scale →</a></div>
+        <div class="tier"><span class="nm">Enterprise</span><div class="pr">Custom</div><span class="vol">100+ credits · setup waived</span><p>For established companies scaling at volume.</p><a class="btn btn-ghost" href="#book" data-book data-pick="credit">Call us about Enterprise</a></div>
       </div>
       <div class="incl">
         <h3>Every tier includes all of it</h3>
@@ -641,7 +641,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 40px;color:var(--mute
         <div><b>No monthly contract</b><p>Buy credits when you need them. Stop whenever you want.</p></div>
         <div><b>Credits don't expire</b><p>Prepay at the volume rate and use them on your schedule.</p></div>
         <div><b>Your brand, not ours</b><p>We never contact your clients. They only ever see your company.</p></div>
-        <div><b>Setup waived at 100+</b><p>Elite partners skip the $200 setup fee entirely.</p></div>
+        <div><b>Setup waived at 100+</b><p>Enterprise partners skip the $200 setup fee entirely.</p></div>
       </div>
     </div>
   </section>
@@ -1008,14 +1008,14 @@ window.TBF_GHL = window.TBF_GHL || {
   /* ---------- calculator ---------- */
   const $ = id => document.getElementById(id);
   const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
-  function tierFor(c){ return c>=100?['Elite',30]:c>=50?['Pro',35]:c>=20?['Standard',37]:['Starter',40]; }
+  function tierFor(c){ return c>=100?['Enterprise',null]:c>=50?['Scale',35]:c>=20?['Growth',37]:['Starter',40]; }
   function calc(){
     const c=+$('c-clients').value, fee=+$('c-fee').value, m=+$('c-mins').value;
     const [t,rate]=tierFor(c);
     $('o-clients').textContent=c; $('o-fee').textContent=fmt(fee); $('o-mins').textContent=m;
     const cost=c*rate, rev=c*fee*35/30;
-    $('r-tier').textContent=`${t} · $${rate}`; $('r-cost').textContent=fmt(cost);
-    $('r-rev').textContent=fmt(rev); $('r-keep').textContent=fmt(rev-cost);
+    $('r-tier').textContent=rate?`${t} · $${rate}`:`${t} · custom rate`; $('r-cost').textContent=rate?fmt(cost):'Custom quote';
+    $('r-rev').textContent=fmt(rev); $('r-keep').textContent=rate?fmt(rev-cost):'Call us';
     $('r-hrs').textContent=Math.round(c*m/60)+' hrs';
   }
   ['c-clients','c-fee','c-mins'].forEach(id=>$(id).addEventListener('input',calc)); calc();
